@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온누리렌탈 | 필요한 모든 것, 렌탈로 누리다</title>
+<meta name="description" content="필요한 모든 것, 렌탈로 누리다. 온누리렌탈은 정수기·얼음정수기·비데·공기청정기·주방/생활가전·안마의자·인터넷까지 22개 브랜드 렌탈 상품을 상담해 드립니다. 12월 인기 정수기 특가와 무료 견적 상담 010-3638-2224.">
+<meta name="keywords" content="온누리렌탈, 렌탈 상담, 정수기 렌탈, 얼음정수기, 비데 렌탈, 공기청정기 렌탈, 광주 렌탈">
+<meta name="theme-color" content="#0f2a4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="온누리렌탈 | 필요한 모든 것, 렌탈로 누리다">
+<meta property="og:description" content="22개 브랜드 렌탈 상품을 한 자리에서 상담. 12월 인기 정수기 특가와 무료 견적 상담.">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a4a;
+    --navy-deep:#0a1e36;
+    --navy-soft:#1d3f66;
+    --emerald:#0f9d76;
+    --emerald-dark:#0b7d5e;
+    --emerald-tint:#e7f7f1;
+    --ink:#182635;
+    --muted:#5d6f80;
+    --line:#e3e9f0;
+    --bg:#f6f8fb;
+    --white:#fff;
+    --radius:18px;
+    --shadow:0 12px 30px rgba(15,42,74,.08);
+    --shadow-lg:0 22px 50px rgba(15,42,74,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-text-size-adjust:100%;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.4px;font-size:20px;color:var(--navy)}
+  .logo .mark{
+    width:34px;height:34px;border-radius:11px;flex:none;
+    background:linear-gradient(140deg,var(--navy) 10%,var(--emerald) 120%);
+    display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;
+    box-shadow:0 6px 14px rgba(15,157,118,.28);
+  }
+  .logo .mark span{transform:translateY(-1px)}
+  nav.main{display:flex;gap:26px;font-size:15px;font-weight:500;color:#3c4d5f}
+  nav.main a:hover{color:var(--emerald-dark)}
+  .head-cta{display:flex;align-items:center;gap:10px}
+  .tel-btn{
+    display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;
+    font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px;white-space:nowrap;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .tel-btn:hover{background:var(--navy-soft);transform:translateY(-1px)}
+  .tel-btn .dot{width:7px;height:7px;border-radius:50%;background:#4be0b0;box-shadow:0 0 0 3px rgba(75,224,176,.25)}
+  .head-cta .ghost{
+    display:inline-flex;align-items:center;padding:11px 16px;border-radius:999px;
+    border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:14px;background:#fff;
+  }
+  .head-cta .ghost:hover{border-color:var(--emerald);color:var(--emerald-dark)}
+  @media (max-width:900px){ nav.main{display:none} .head-cta .ghost{display:none} }
+  @media (max-width:420px){ .logo{font-size:18px} .tel-btn{padding:10px 14px;font-size:14px} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;padding:0;
+    background:
+      radial-gradient(1100px 520px at 88% -12%, rgba(15,157,118,.45), transparent 62%),
+      radial-gradient(900px 460px at -8% 8%, rgba(46,105,173,.42), transparent 60%),
+      linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 46%,#123a5e 100%);
+  }
+  .hero-in{position:relative;z-index:2;padding:64px 20px 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);color:#dff5ee;font-size:13px;font-weight:700;
+    padding:7px 14px;border-radius:999px;letter-spacing:.2px;
+  }
+  .badge b{color:#6ff0c6}
+  h1.hero-title{
+    margin:20px 0 0;font-size:clamp(32px,4.4vw,54px);line-height:1.24;letter-spacing:-1.6px;font-weight:900;
+  }
+  h1.hero-title em{font-style:normal;color:#6ff0c6}
+  .hero-sub{margin:20px 0 0;font-size:clamp(15px,1.5vw,17px);color:#c9d8e6;max-width:30em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 26px;border-radius:999px;font-weight:800;font-size:16px;border:0;cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn-primary{background:var(--emerald);color:#fff;box-shadow:0 14px 30px rgba(15,157,118,.34)}
+  .btn-primary:hover{background:var(--emerald-dark);transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+  .hero-facts{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+  .hero-facts div{font-size:13px;color:#a9c0d4}
+  .hero-facts b{display:block;color:#fff;font-size:19px;font-weight:800;letter-spacing:-.4px;margin-bottom:2px}
+
+  .hero-card{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    border-radius:24px;padding:26px;backdrop-filter:blur(8px);box-shadow:var(--shadow-lg);
+  }
+  .hero-card h2{margin:0 0 4px;font-size:15px;font-weight:800;color:#fff;letter-spacing:-.2px}
+  .hero-card p{margin:0 0 18px;font-size:13px;color:#b9cddd}
+  .hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:#e6eef5}
+  .hero-card li i{
+    flex:none;width:22px;height:22px;border-radius:50%;background:rgba(111,240,198,.16);
+    color:#6ff0c6;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;margin-top:1px;
+  }
+  .hero-card .hero-tel{
+    margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#b9cddd;
+  }
+  .hero-card .hero-tel strong{display:block;font-size:20px;color:#fff;letter-spacing:-.4px;font-weight:900}
+  @media (max-width:940px){
+    .hero-in{grid-template-columns:1fr;gap:30px;padding:48px 20px 56px}
+    .hero-card{order:2}
+  }
+
+  /* ---------- section base ---------- */
+  section{padding:76px 0}
+  section[id]{scroll-margin-top:72px}
+  .sec-head{max-width:720px;margin:0 auto 42px;text-align:center}
+  .kicker{
+    display:inline-block;font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--emerald-dark);
+    background:var(--emerald-tint);padding:6px 13px;border-radius:999px;margin-bottom:14px;
+  }
+  h2.sec-title{margin:0;font-size:clamp(24px,3vw,34px);letter-spacing:-1.1px;font-weight:900;color:var(--navy);line-height:1.32}
+  .sec-sub{margin:12px 0 0;color:var(--muted);font-size:15px}
+  .products{background:var(--white)}
+  .note-inline{
+    display:inline-flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#6b7c8d;
+    background:#f2f6fa;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:18px;text-align:left;
+  }
+  .note-inline .note-badge{
+    flex:none;font-size:11px;font-weight:800;color:var(--emerald-dark);background:var(--emerald-tint);
+    border-radius:6px;padding:2px 7px;margin-top:1px;
+  }
+
+  /* ---------- product cards ---------- */
+  .grid-prod{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:960px){ .grid-prod{grid-template-columns:repeat(2,1fr);gap:16px} }
+  @media (max-width:560px){ .grid-prod{grid-template-columns:1fr} }
+  .card{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfe0ea}
+  .card .thumb{position:relative;background:#fff;padding:10px;aspect-ratio:1/1;display:grid;place-items:center;border-bottom:1px solid #f1f5f9}
+  .card .thumb img{position:relative;width:100%;height:100%;object-fit:contain}
+  .tag-promo{
+    position:absolute;top:14px;left:14px;z-index:2;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;
+    padding:5px 10px;border-radius:8px;letter-spacing:.2px;box-shadow:0 4px 10px rgba(15,42,74,.18);
+  }
+  .tag-term{
+    position:absolute;top:14px;right:14px;z-index:2;background:#fff;border:1px solid var(--line);color:#41566a;
+    font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px;
+  }
+  .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .brand-line{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .brand-line .brand{color:var(--emerald-dark);font-weight:900}
+  .card h3{margin:8px 0 2px;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.4}
+  .model{font-size:12.5px;color:#8797a6;letter-spacing:.2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .chips span{font-size:11.5px;color:#43607a;background:#f0f5fa;border-radius:7px;padding:4px 9px;font-weight:600}
+  .price-box{margin-top:auto;padding-top:15px;border-top:1px dashed #dbe4ec;display:grid;gap:7px}
+  .card-body .chips{margin-bottom:16px}
+  .card-body > h3 + .model + .chips{margin-top:12px}
+  .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+  .price-row .v{font-size:17px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+  .price-row.cardpr .v{font-size:17px;color:var(--emerald-dark)}
+  .price-row .v small{font-size:12.5px;font-weight:700;margin-left:2px}
+  .price-row .cond{font-size:11px;color:#8b9aa8}
+  .card .pick{
+    margin-top:16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--navy);
+    background:#fff;color:var(--navy);font-weight:800;font-size:14px;cursor:pointer;
+    transition:background .16s ease,color .16s ease;
+  }
+  .card .pick:hover{background:var(--navy);color:#fff}
+
+  /* ---------- categories ---------- */
+  .cats{background:var(--bg)}
+  .grid-cat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:900px){ .grid-cat{grid-template-columns:repeat(2,1fr)} }
+  .cat{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .cat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .cat .ic{
+    width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:var(--emerald-tint);
+    display:grid;place-items:center;color:var(--emerald-dark);
+  }
+  .cat .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .act svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .callbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .prep{margin-top:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 20px}
+  .prep b{display:block;font-size:13.5px;color:#fff;margin-bottom:8px;letter-spacing:-.2px}
+  .prep ul{margin:0;padding-left:16px;font-size:13px;color:#a9c0d4;display:grid;gap:5px}
+  .cat b{display:block;font-size:15.5px;letter-spacing:-.3px;color:var(--navy)}
+  .cat span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+  .brands{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+  .brands h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
+  .brands p{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .brand-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .brand-chips span{
+    font-size:13px;font-weight:700;color:#3c5468;background:#f5f8fb;border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px;
+  }
+
+  /* ---------- consult ---------- */
+  .consult{background:linear-gradient(180deg,#0f2a4a 0%,#0a1e36 100%);color:#fff;position:relative;overflow:hidden}
+  .consult::before{
+    content:"";position:absolute;width:640px;height:640px;right:-180px;top:-260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(15,157,118,.35),transparent 66%);
+  }
+  .consult .kicker{background:rgba(111,240,198,.14);color:#7cf0c8}
+  .consult h2.sec-title{color:#fff}
+  .consult .sec-sub{color:#a9c0d4}
+  .consult-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;justify-items:stretch}
+  @media (max-width:940px){ .consult-grid{grid-template-columns:1fr;gap:28px} }
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .steps li{display:flex;gap:14px;align-items:flex-start}
+  .steps .n{
+    flex:none;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);color:#7cf0c8;font-weight:900;font-size:13px;display:grid;place-items:center;
+  }
+  .steps b{display:block;font-size:15px;letter-spacing:-.3px}
+  .steps span{font-size:13.5px;color:#a9c0d4}
+  .consult .telbig{margin-top:26px;font-size:13px;color:#a9c0d4}
+  .consult .telbig a{display:block;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.6px;margin-top:2px}
+  .form-card{background:#fff;color:var(--ink);border-radius:22px;padding:26px;box-shadow:var(--shadow-lg)}
+  .form-card h3{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+  .form-card .fhelp{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:13px;font-weight:800;color:#334a5e;margin-bottom:6px}
+  .field label em{font-style:normal;color:var(--emerald-dark);margin-left:2px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 13px;border:1px solid #d8e1ea;border-radius:11px;font-size:15px;
+    font-family:inherit;color:var(--ink);background:#fbfcfe;outline:none;transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(15,157,118,.12);
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:480px){ .row2{grid-template-columns:1fr} }
+  .form-actions{display:grid;gap:9px;margin-top:6px}
+  .act{
+    display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:12px;
+    font-size:15px;font-weight:800;cursor:pointer;border:1px solid transparent;transition:transform .14s ease,background .14s ease;
+  }
+  .act:hover{transform:translateY(-1px)}
+  .act.call{background:var(--navy);color:#fff}
+  .act.call:hover{background:var(--navy-soft)}
+  .act.sms{background:var(--emerald);color:#fff}
+  .act.sms:hover{background:var(--emerald-dark)}
+  .act.copy{background:#fff;border-color:#d5dfe9;color:#3c5468}
+  .act.copy:hover{background:#f4f8fb}
+  .form-msg{margin:12px 0 0;font-size:12.5px;color:var(--emerald-dark);font-weight:700;min-height:18px}
+  .form-note{margin:12px 0 0;font-size:11.5px;color:#8b9aa8;line-height:1.6}
+
+  /* ---------- footer ---------- */
+  footer.site{background:#081726;color:#8fa6ba;padding:46px 0 90px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:28px}
+  .foot-brand b{display:block;color:#fff;font-size:19px;font-weight:900;letter-spacing:-.4px}
+  .foot-brand span{display:block;font-size:13px;margin-top:6px;color:#7d93a7}
+  .foot-info{display:grid;gap:7px;font-size:13px}
+  .foot-info div{display:flex;gap:10px}
+  .foot-info dt{color:#62809a;min-width:96px;margin:0}
+  .foot-info dd{margin:0;color:#c3d2df}
+  .foot-info dd a{color:#7cf0c8;font-weight:700}
+  .foot-bottom{margin-top:22px;font-size:11.5px;line-height:1.75;color:#5f7a91}
+  .foot-bottom p{margin:0 0 6px}
+
+  /* ---------- mobile call bar ---------- */
+  .callbar{display:none}
+  @media (max-width:760px){
+    .callbar{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px 12px;
+      box-shadow:0 -8px 24px rgba(15,42,74,.10);
+    }
+    .callbar a{
+      display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;border-radius:12px;
+      font-weight:900;font-size:15px;
+    }
+    .callbar .cb-call{background:var(--navy);color:#fff}
+    .callbar .cb-sms{background:var(--emerald);color:#fff}
+    footer.site{padding-bottom:110px}
+    section{padding:56px 0}
+    .sec-head{margin-bottom:32px}
+    .card .thumb{aspect-ratio:auto;height:250px}
+    .consult-grid{align-items:start}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="온누리렌탈 홈">
+      <span class="mark" aria-hidden="true"><span>온</span></span>
+      온누리렌탈
+    </a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#products">12월 특가</a>
+      <a href="#category">취급 품목</a>
+      <a href="#consult">상담 신청</a>
+    </nav>
+    <div class="head-cta">
+      <a class="ghost" href="#consult">무료 견적 상담</a>
+      <a class="tel-btn" href="tel:010-3638-2224"><span class="dot" aria-hidden="true"></span>010-3638-2224</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="온누리렌탈 소개">
+    <div class="wrap hero-in">
+      <div>
+        <span class="badge"><b>R플랫폼 파트너점</b> · 22개 브랜드 렌탈 상담</span>
+        <h1 class="hero-title">필요한 모든 것,<br><em>렌탈로 누리다</em></h1>
+        <p class="hero-sub">
+          정수기부터 얼음정수기·비데·공기청정기·주방/생활가전·안마의자·인터넷까지.
+          22개 브랜드의 렌탈 상품을 한 자리에서 비교하고, 우리 집에 맞는 조건으로 상담받으세요.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:010-3638-2224"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg>바로 전화 상담</a>
+          <a class="btn btn-ghost" href="#consult">무료 견적 상담 신청</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>22개</b>브랜드 렌탈 상품</div>
+          <div><b>12월</b>인기 제품 프로모션</div>
+          <div><b>1:1</b>담당자 직접 상담</div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="상담 안내">
+        <h2>이런 점을 함께 확인해 드려요</h2>
+        <p>설치 환경과 사용 인원에 맞춰 조건을 정리해 드립니다.</p>
+        <ul>
+          <li><i>1</i><span>브랜드·모델별 월 렌탈료와 약정 기간 비교</span></li>
+          <li><i>2</i><span>제휴카드 이용 조건과 관리 방식(방문/셀프) 안내</span></li>
+          <li><i>3</i><span>타사 사용 중이신 제품 보상 상담</span></li>
+          <li><i>4</i><span>설치 가능 일정과 방문 설치 안내</span></li>
+        </ul>
+        <div class="hero-tel">
+          <div>상담 문의<strong>010-3638-2224</strong></div>
+          <a class="btn btn-primary" style="padding:11px 18px;font-size:14px" href="tel:010-3638-2224"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg>전화하기</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">DECEMBER BEST</span>
+        <h2 class="sec-title">12월 인기 렌탈 특가</h2>
+        <p class="sec-sub">지금 상담이 가장 많은 정수기 6종입니다. 사진과 모델명을 확인하고 카드에서 바로 상담을 신청하세요.</p>
+      </div>
+
+      <div class="grid-prod" id="productGrid">
+
+        <!-- 1 -->
+        <article class="card" data-product="SK매직 WPU-JAC115">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/sk-wpu-jac115.jpg" alt="SK매직 WPU-JAC115 초소형 플러스 직수 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span> · 냉온정수기</div>
+            <h3>25년형 초소형 플러스 직수 정수기</h3>
+            <div class="model">WPU-JAC115</div>
+            <div class="chips"><span>폭 164mm 초소형</span><span>100°C 초고온수</span><span>스테인리스 직수관</span><span>UV·전해수 살균</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">14,700<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 WPU-JAC115">이 제품 상담하기</button>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" data-product="코웨이 CHP-7220N">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-chp-7220n.jpg" alt="코웨이 CHP-7220N 아이콘3 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span> · 냉온정수기</div>
+            <h3>아이콘3 정수기</h3>
+            <div class="model">CHP-7220N</div>
+            <div class="chips"><span>냉·온·정수</span><span>직수형</span><span>아이콘3 디자인</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 CHP-7220N">이 제품 상담하기</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" data-product="쿠쿠 CP-AMS100E">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/cuckoo-cp-ams100e.jpg" alt="쿠쿠 CP-AMS100E 인스퓨어 미니100 초소형 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">쿠쿠</span> · 냉온정수기</div>
+            <h3>인스퓨어 미니100 초소형 정수기</h3>
+            <div class="model">CP-AMS100E</div>
+            <div class="chips"><span>초소형 사이즈</span><span>냉·온·정수</span><span>직수형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">14,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="쿠쿠 CP-AMS100E">이 제품 상담하기</button>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" data-product="SK매직 WPU-JAC125S">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/sk-wpu-jac125s.jpg" alt="SK매직 WPU-JAC125S 초소형 라이트 직수 정수기" loading="lazy" width="600" height="600">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span> · 냉온정수기</div>
+            <h3>초소형 라이트 직수 정수기</h3>
+            <div class="model">WPU-JAC125S</div>
+            <div class="chips"><span>폭 164mm</span><span>100°C 온수</span><span>UV·전해수 살균</span><span>3가지 색상</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">13,200<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 WPU-JAC125S">이 제품 상담하기</button>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" data-product="교원웰스 WQ672">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/kyowon-wq672.jpg" alt="교원웰스 WQ672 슈퍼쿨링 직수 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">교원웰스</span> · 냉온정수기</div>
+            <h3>웰스 슈퍼쿨링 직수 정수기 <small style="font-weight:600;color:#8797a6;font-size:12.5px">(온라인전용)</small></h3>
+            <div class="model">WQ672</div>
+            <div class="chips"><span>슈퍼쿨링</span><span>냉·온·정수</span><span>직수형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">8,950<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="교원웰스 WQ672">이 제품 상담하기</button>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" data-product="LG전자 WD522M">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-wd522m.jpg" alt="LG전자 WD522M 퓨리케어 오브제컬렉션 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span> · 냉온정수기</div>
+            <h3>퓨리케어 오브제컬렉션 정수기</h3>
+            <div class="model">WD522M · 슬림맞춤</div>
+            <div class="chips"><span>슬림맞춤</span><span>냉·온·정수</span><span>오브제컬렉션 디자인</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">16,950<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">1,950<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 WD522M">이 제품 상담하기</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center">
+        <p class="note-inline">
+          <span class="note-badge">안내</span>
+          <span>표시된 월 렌탈료는 2026년 12월 프로모션 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다.
+          <b>제휴카드가는 제휴카드 이용 시 적용되는 금액</b>으로, 카드 발급 및 카드사 조건 충족 여부에 따라 달라집니다. 정확한 금액은 상담으로 확인해 주세요.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY -->
+  <section class="cats" id="category">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CATEGORY &amp; BRAND</span>
+        <h2 class="sec-title">필요한 품목을 골라 상담하세요</h2>
+        <p class="sec-sub">정수기부터 인터넷까지, 생활에 필요한 렌탈 품목을 폭넓게 준비하고 있습니다.</p>
+      </div>
+
+      <div class="grid-cat">
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.6 5.5 6.3 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.9 2.3-5.6 5.5-9.2z"/></svg></div><b>정수기</b><span>직수·냉온정·초소형</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4"/><path d="M12 11v10"/></svg></div><b>얼음정수기</b><span>얼음·냉수·정수</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="9.5" rx="3"/><path d="M8 9.5V6.8A3.3 3.3 0 0 1 11.3 3.5h1.4A3.3 3.3 0 0 1 16 6.8v2.7"/><path d="M12 13.5v2"/></svg></div><b>비데</b><span>가정용·방수형</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div><b>공기청정기</b><span>가정·사무실</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 12h2M20 12h2"/><path d="M9 6.5V4"/></svg></div><b>주방·생활가전</b><span>식기세척기·건조기 등</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 19.5V16h12v3.5"/><path d="M5 16v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5z"/><path d="M7.5 8V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2"/></svg></div><b>안마의자·가구</b><span>안마의자·리클라이너</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.9 5.3 3.9 8.5s-1.5 6.2-3.9 8.5c-2.4-2.3-3.9-5.3-3.9-8.5s1.5-6.2 3.9-8.5z"/></svg></div><b>인터넷</b><span>통신사 인터넷 결합</span></div>
+        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 11.8a6.8 6.8 0 0 1-6.8 6.8H8.7L4.5 21v-4.2a6.8 6.8 0 0 1 2.3-9.9"/><path d="M8.5 4.8h8.2a3.8 3.8 0 0 1 3.8 3.8v3.2"/></svg></div><b>그 외 품목</b><span>상담으로 확인</span></div>
+      </div>
+
+      <div class="brands">
+        <h3>함께 상담할 수 있는 브랜드 22곳</h3>
+        <p>브랜드별 모델과 조건이 다르니, 원하시는 브랜드를 말씀해 주시면 그 기준으로 비교해 드립니다.</p>
+        <div class="brand-chips">
+          <span>SK매직</span><span>코웨이</span><span>쿠쿠</span><span>LG전자</span><span>청호나이스</span>
+          <span>교원웰스</span><span>현대렌탈케어</span><span>현대렌탈서비스</span><span>세스코</span><span>LG헬로</span>
+          <span>제로스톤</span><span>세라젬</span><span>SKB</span><span>SKT</span><span>KT</span>
+          <span>LGU+</span><span>KT렌탈</span><span>태양라이프</span><span>경동나비엔</span><span>나무엑스</span>
+          <span>지니원</span><span>블루몬</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULT -->
+  <section class="consult" id="consult">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CONSULT</span>
+        <h2 class="sec-title">간편 상담 · 견적 신청</h2>
+        <p class="sec-sub">아래 내용을 적고 전화 또는 문자로 보내 주시면 담당자가 바로 확인해 드립니다.</p>
+      </div>
+
+      <div class="consult-grid">
+        <div>
+          <ol class="steps">
+            <li><span class="n">1</span><div><b>상담 내용 작성</b><span>이름, 연락처, 관심 제품을 적어 주세요.</span></div></li>
+            <li><span class="n">2</span><div><b>전화 또는 문자로 전송</b><span>버튼 한 번으로 010-3638-2224에 연결됩니다.</span></div></li>
+            <li><span class="n">3</span><div><b>담당자 확인 후 연락</b><span>설치 환경과 조건을 확인해 견적을 안내해 드립니다.</span></div></li>
+          </ol>
+          <div class="telbig">
+            전화하면 바로 상담으로 연결됩니다
+            <a href="tel:010-3638-2224">010-3638-2224</a>
+          </div>
+          <div class="prep">
+            <b>상담 전에 알려 주시면 더 정확합니다</b>
+            <ul>
+              <li>설치할 장소와 희망 설치 시기</li>
+              <li>사용 인원과 필요한 기능(얼음·온수·정수 등)</li>
+              <li>현재 사용 중인 제품과 약정 만료 여부</li>
+              <li>관심 브랜드나 모델명</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>상담 신청서</h3>
+          <p class="fhelp">필수 항목은 이름과 연락처입니다. 나머지는 비워 두셔도 됩니다.</p>
+
+          <form id="consultForm" novalidate>
+            <div class="row2">
+              <div class="field">
+                <label for="fName">이름<em>*</em></label>
+                <input type="text" id="fName" name="name" placeholder="홍길동" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="fPhone">연락처<em>*</em></label>
+                <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fProduct">관심 제품 / 품목</label>
+              <select id="fProduct" name="product">
+                <option value="">선택해 주세요 (선택 안 함)</option>
+                <optgroup label="12월 인기 제품">
+                  <option value="SK매직 WPU-JAC115">SK매직 WPU-JAC115 (초소형 플러스 직수)</option>
+                  <option value="코웨이 CHP-7220N">코웨이 CHP-7220N (아이콘3)</option>
+                  <option value="쿠쿠 CP-AMS100E">쿠쿠 CP-AMS100E (인스퓨어 미니100)</option>
+                  <option value="SK매직 WPU-JAC125S">SK매직 WPU-JAC125S (초소형 라이트 직수)</option>
+                  <option value="교원웰스 WQ672">교원웰스 WQ672 (슈퍼쿨링 직수)</option>
+                  <option value="LG전자 WD522M">LG전자 WD522M (퓨리케어 오브제컬렉션)</option>
+                </optgroup>
+                <optgroup label="품목으로 상담">
+                  <option value="정수기">정수기</option>
+                  <option value="얼음정수기">얼음정수기</option>
+                  <option value="비데">비데</option>
+                  <option value="공기청정기">공기청정기</option>
+                  <option value="주방·생활가전">주방·생활가전</option>
+                  <option value="안마의자·가구">안마의자·가구</option>
+                  <option value="인터넷">인터넷</option>
+                  <option value="기타 문의">기타 문의</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fMemo">메모</label>
+              <textarea id="fMemo" name="memo" placeholder="예) 설치 희망 지역, 사용 인원, 현재 사용 중인 제품, 상담 가능 시간"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="act call" id="btnCall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg>바로 전화 연결</button>
+              <button type="button" class="act sms" id="btnSms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>문자로 상담 내용 보내기</button>
+              <button type="button" class="act copy" id="btnCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5H6.5A2 2 0 0 0 4.5 7.5V16"/></svg>신청 내용 복사하기</button>
+            </div>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+            <p class="form-note">
+              입력하신 내용은 별도 서버에 저장되지 않으며, 고객님의 전화·문자로만 전달됩니다.
+              이름과 연락처는 상담 목적으로만 사용하고 상담 완료 후 폐기합니다.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <b>온누리렌탈</b>
+        <span>필요한 모든 것, 렌탈로 누리다</span>
+        <span>정수기 · 생활가전 · 인터넷 렌탈 상담</span>
+      </div>
+      <dl class="foot-info">
+        <div><dt>상호명</dt><dd>온누리렌탈</dd></div>
+        <div><dt>담당</dt><dd>유기상</dd></div>
+        <div><dt>상담문의</dt><dd><a href="tel:010-3638-2224">010-3638-2224</a></dd></div>
+        <div><dt>R플랫폼 파트너코드</dt><dd>202401-1101</dd></div>
+      </dl>
+    </div>
+    <div class="foot-bottom">
+      <p>· 표시된 제품 이미지와 모델명은 각 브랜드의 실제 제품 기준이며, 색상·구성은 출시 시점에 따라 달라질 수 있습니다.</p>
+      <p>· 모든 금액은 2026년 12월 프로모션 기준으로, 약정 기간·관리 방식·설치 조건·카드 조건에 따라 달라질 수 있습니다. 제휴카드가는 제휴카드 이용 시 적용되는 금액입니다.</p>
+      <p>· 상담 신청 시 입력하신 이름과 연락처는 상담 목적으로만 사용하며, 상담 완료 후 폐기합니다.</p>
+      <p>© 온누리렌탈. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="빠른 상담">
+  <a class="cb-call" href="tel:010-3638-2224"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg>전화 상담</a>
+  <a class="cb-sms" href="sms:010-3638-2224?body=%EC%98%A8%EB%88%84%EB%A6%AC%EB%A0%8C%ED%83%88%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>문자 상담</a>
+</div>
+
+<script>
+(function(){
+  var TEL = "010-3638-2224";
+  var form = document.getElementById("consultForm");
+  var nameEl = document.getElementById("fName");
+  var phoneEl = document.getElementById("fPhone");
+  var prodEl = document.getElementById("fProduct");
+  var memoEl = document.getElementById("fMemo");
+  var msg = document.getElementById("formMsg");
+
+  function say(text, ok){
+    msg.textContent = text;
+    msg.style.color = ok ? "#0b7d5e" : "#c2410c";
+  }
+
+  // 제품 카드 -> 상담 폼 자동 선택
+  document.querySelectorAll("[data-pick]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-pick");
+      prodEl.value = v;
+      document.getElementById("consult").scrollIntoView({behavior:"smooth", block:"start"});
+      setTimeout(function(){ nameEl.focus({preventScroll:true}); }, 500);
+      say("'" + v + "' 제품으로 상담을 준비했습니다. 이름과 연락처를 적어 주세요.", true);
+    });
+  });
+
+  function bodyText(){
+    var lines = ["[온누리렌탈 상담 신청]"];
+    lines.push("이름: " + (nameEl.value.trim() || "(미입력)"));
+    lines.push("연락처: " + (phoneEl.value.trim() || "(미입력)"));
+    lines.push("관심 제품: " + (prodEl.value || "(미선택)"));
+    if (memoEl.value.trim()) lines.push("메모: " + memoEl.value.trim());
+    lines.push("위 내용으로 상담 부탁드립니다.");
+    return lines.join("\n");
+  }
+
+  function validate(){
+    if (!nameEl.value.trim()){ say("이름을 입력해 주세요.", false); nameEl.focus(); return false; }
+    if (!phoneEl.value.trim()){ say("연락처를 입력해 주세요.", false); phoneEl.focus(); return false; }
+    return true;
+  }
+
+  document.getElementById("btnCall").addEventListener("click", function(){
+    if (!validate()) return;
+    window.location.href = "tel:" + TEL;
+    say("전화 앱으로 연결합니다. 연결되지 않으면 " + TEL + "로 직접 걸어 주세요.", true);
+  });
+
+  document.getElementById("btnSms").addEventListener("click", function(){
+    if (!validate()) return;
+    var href = "sms:" + TEL + "?body=" + encodeURIComponent(bodyText());
+    window.location.href = href;
+    say("문자 앱에 상담 내용이 채워졌습니다. 전송 버튼을 눌러 주세요.", true);
+  });
+
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var text = bodyText();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); say("신청 내용을 복사했습니다. 문자나 메신저에 붙여넣어 주세요.", true); }
+      catch(e){ say("복사가 되지 않았습니다. 내용을 직접 선택해 주세요.", false); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        say("신청 내용을 복사했습니다. 문자나 메신저에 붙여넣어 주세요.", true);
+      }).catch(fallback);
+    } else { fallback(); }
+  });
+
+  // 전화번호 자동 하이픈
+  phoneEl.addEventListener("input", function(){
+    var d = phoneEl.value.replace(/[^0-9]/g, "").slice(0, 11);
+    if (d.length < 4) phoneEl.value = d;
+    else if (d.length < 8) phoneEl.value = d.slice(0,3) + "-" + d.slice(3);
+    else if (d.length < 11) phoneEl.value = d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    else phoneEl.value = d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+  });
+})();
+</script>
+</body>
+</html>
