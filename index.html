@@ -194,12 +194,12 @@
   .price-row.cardpr .v{font-size:17px;color:var(--emerald-dark)}
   .price-row .v small{font-size:12.5px;font-weight:700;margin-left:2px}
   .price-row .cond{font-size:11px;color:#8b9aa8}
-  .card .pick{
+  .card .pick,.cat-pane .pick{
     margin-top:16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--navy);
     background:#fff;color:var(--navy);font-weight:800;font-size:14px;cursor:pointer;
     transition:background .16s ease,color .16s ease;
   }
-  .card .pick:hover{background:var(--navy);color:#fff}
+  .card .pick:hover,.cat-pane .pick:hover{background:var(--navy);color:#fff}
 
   /* ---------- categories ---------- */
   .cats{background:var(--bg)}
@@ -223,6 +223,23 @@
   .prep ul{margin:0;padding-left:16px;font-size:13px;color:#a9c0d4;display:grid;gap:5px}
   .cat b{display:block;font-size:15.5px;letter-spacing:-.3px;color:var(--navy)}
   .cat span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+
+  button.cat{font-family:inherit;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none;color:inherit;font-size:inherit}
+  .cat.active{border-color:var(--emerald);background:var(--emerald-tint);box-shadow:0 12px 26px rgba(15,157,118,.18);transform:translateY(-3px)}
+  .cat.active .ic{background:var(--emerald);color:#fff}
+  .cat:focus-visible{outline:3px solid rgba(15,157,118,.35);outline-offset:2px}
+  .cat-panel{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);scroll-margin-top:84px}
+  @media (max-width:560px){ .cat-panel{padding:18px 14px;border-radius:18px} }
+  .cat-pane[hidden]{display:none}
+  .cat-pane-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .cat-pane-head h3{margin:0;font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.7px}
+  .cat-pane-head p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  .cat-pane .note-inline{display:flex;max-width:100%;margin-top:20px}
+  .other-cats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:6px 0 4px}
+  .other-cats span{
+    font-size:14px;font-weight:700;color:#3c5468;background:#f5f8fb;border:1px solid var(--line);
+    padding:9px 16px;border-radius:999px;
+  }
   .brands{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
   .brands h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
   .brands p{margin:0 0 16px;font-size:13px;color:var(--muted)}
@@ -532,14 +549,682 @@
       </div>
 
       <div class="grid-cat">
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.6 5.5 6.3 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.9 2.3-5.6 5.5-9.2z"/></svg></div><b>정수기</b><span>직수·냉온정·초소형</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4"/><path d="M12 11v10"/></svg></div><b>얼음정수기</b><span>얼음·냉수·정수</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="9.5" rx="3"/><path d="M8 9.5V6.8A3.3 3.3 0 0 1 11.3 3.5h1.4A3.3 3.3 0 0 1 16 6.8v2.7"/><path d="M12 13.5v2"/></svg></div><b>비데</b><span>가정용·방수형</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div><b>공기청정기</b><span>가정·사무실</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 12h2M20 12h2"/><path d="M9 6.5V4"/></svg></div><b>주방·생활가전</b><span>식기세척기·건조기 등</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 19.5V16h12v3.5"/><path d="M5 16v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5z"/><path d="M7.5 8V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2"/></svg></div><b>안마의자·가구</b><span>안마의자·리클라이너</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.9 5.3 3.9 8.5s-1.5 6.2-3.9 8.5c-2.4-2.3-3.9-5.3-3.9-8.5s1.5-6.2 3.9-8.5z"/></svg></div><b>인터넷</b><span>통신사 인터넷 결합</span></div>
-        <div class="cat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 11.8a6.8 6.8 0 0 1-6.8 6.8H8.7L4.5 21v-4.2a6.8 6.8 0 0 1 2.3-9.9"/><path d="M8.5 4.8h8.2a3.8 3.8 0 0 1 3.8 3.8v3.2"/></svg></div><b>그 외 품목</b><span>상담으로 확인</span></div>
+        <button class="cat active" type="button" data-cat="water" aria-pressed="true" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.6 5.5 6.3 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.9 2.3-5.6 5.5-9.2z"/></svg></div><b>정수기</b><span>직수·냉온정·초소형</span></button>
+        <button class="cat" type="button" data-cat="ice" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4"/><path d="M12 11v10"/></svg></div><b>얼음정수기</b><span>얼음·냉수·정수</span></button>
+        <button class="cat" type="button" data-cat="bidet" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="9.5" rx="3"/><path d="M8 9.5V6.8A3.3 3.3 0 0 1 11.3 3.5h1.4A3.3 3.3 0 0 1 16 6.8v2.7"/><path d="M12 13.5v2"/></svg></div><b>비데</b><span>가정용·방수형</span></button>
+        <button class="cat" type="button" data-cat="air" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div><b>공기청정기</b><span>가정·사무실</span></button>
+        <button class="cat" type="button" data-cat="kitchen" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 12h2M20 12h2"/><path d="M9 6.5V4"/></svg></div><b>주방·생활가전</b><span>식기세척기·건조기 등</span></button>
+        <button class="cat" type="button" data-cat="massage" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 19.5V16h12v3.5"/><path d="M5 16v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5z"/><path d="M7.5 8V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2"/></svg></div><b>안마의자·가구</b><span>안마의자·리클라이너</span></button>
+        <button class="cat" type="button" data-cat="internet" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.9 5.3 3.9 8.5s-1.5 6.2-3.9 8.5c-2.4-2.3-3.9-5.3-3.9-8.5s1.5-6.2 3.9-8.5z"/></svg></div><b>인터넷</b><span>통신사 인터넷 결합</span></button>
+        <button class="cat" type="button" data-cat="other" aria-pressed="false" aria-controls="catPanel"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 11.8a6.8 6.8 0 0 1-6.8 6.8H8.7L4.5 21v-4.2a6.8 6.8 0 0 1 2.3-9.9"/><path d="M8.5 4.8h8.2a3.8 3.8 0 0 1 3.8 3.8v3.2"/></svg></div><b>그 외 품목</b><span>상담으로 확인</span></button>
+      </div>
+
+      <div class="cat-panel" id="catPanel" aria-live="polite">
+        <div class="cat-pane" data-pane="water">
+          <div class="cat-pane-head">
+            <div>
+              <h3>정수기 인기 상품</h3>
+              <p>12월 상담이 가장 많은 정수기 6종입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="SK매직 WPU-JAC115">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/sk-wpu-jac115.jpg" alt="SK매직 WPU-JAC115 25년형 초소형 플러스 직수 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span></div>
+            <h3>25년형 초소형 플러스 직수 정수기</h3>
+            <div class="model">WPU-JAC115</div>
+            <div class="chips"><span>폭 164mm 초소형</span><span>100°C 초고온수</span><span>스테인리스 직수관</span><span>UV·전해수 살균</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">14,700<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 WPU-JAC115">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 CHP-7220N">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-chp-7220n.jpg" alt="코웨이 CHP-7220N 아이콘3 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>아이콘3 정수기</h3>
+            <div class="model">CHP-7220N</div>
+            <div class="chips"><span>냉·온·정수</span><span>직수형</span><span>아이콘3 디자인</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 CHP-7220N">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="쿠쿠 CP-AMS100E">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/cuckoo-cp-ams100e.jpg" alt="쿠쿠 CP-AMS100E 인스퓨어 미니100 초소형 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">쿠쿠</span></div>
+            <h3>인스퓨어 미니100 초소형 정수기</h3>
+            <div class="model">CP-AMS100E</div>
+            <div class="chips"><span>초소형 사이즈</span><span>냉·온·정수</span><span>직수형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">14,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="쿠쿠 CP-AMS100E">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="SK매직 WPU-JAC125S">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/sk-wpu-jac125s.jpg" alt="SK매직 WPU-JAC125S 초소형 라이트 직수 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span></div>
+            <h3>초소형 라이트 직수 정수기</h3>
+            <div class="model">WPU-JAC125S</div>
+            <div class="chips"><span>폭 164mm</span><span>100°C 온수</span><span>UV·전해수 살균</span><span>3가지 색상</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">13,200<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 WPU-JAC125S">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="교원웰스 WQ672">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/kyowon-wq672.jpg" alt="교원웰스 WQ672 웰스 슈퍼쿨링 직수 정수기 (온라인전용)" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">교원웰스</span></div>
+            <h3>웰스 슈퍼쿨링 직수 정수기 (온라인전용)</h3>
+            <div class="model">WQ672</div>
+            <div class="chips"><span>슈퍼쿨링</span><span>냉·온·정수</span><span>직수형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">8,950<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="교원웰스 WQ672">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LG전자 WD522M · 슬림맞춤">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-wd522m.jpg" alt="LG전자 WD522M · 슬림맞춤 퓨리케어 오브제컬렉션 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>퓨리케어 오브제컬렉션 정수기</h3>
+            <div class="model">WD522M · 슬림맞춤</div>
+            <div class="chips"><span>슬림맞춤</span><span>냉·온·정수</span><span>오브제컬렉션 디자인</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">16,950<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">1,950<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 WD522M · 슬림맞춤">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="ice" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>얼음정수기 인기 상품</h3>
+              <p>얼음·냉수·정수가 한 번에 되는 인기 얼음정수기입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="SK매직 WPU-IAC606S">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/sk-wpu-iac606s.jpg" alt="SK매직 WPU-IAC606S MEGA ICE 얼음냉온정수기 mini" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span></div>
+            <h3>MEGA ICE 얼음냉온정수기 mini</h3>
+            <div class="model">WPU-IAC606S</div>
+            <div class="chips"><span>얼음·냉·온·정수</span><span>미니 사이즈</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">21,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">450<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 WPU-IAC606S">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 CHPI-7430N">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-chpi-7430n.jpg" alt="코웨이 CHPI-7430N 아이콘 얼음정수기 미니" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>아이콘 얼음정수기 미니</h3>
+            <div class="model">CHPI-7430N</div>
+            <div class="chips"><span>얼음·냉·온·정수</span><span>미니 사이즈</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">20,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 CHPI-7430N">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="쿠쿠 CP-AQS100E">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/cuckoo-cp-aqs100e.jpg" alt="쿠쿠 CP-AQS100E 제로100 미니 얼음 정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">쿠쿠</span></div>
+            <h3>제로100 미니 얼음 정수기</h3>
+            <div class="model">CP-AQS100E</div>
+            <div class="chips"><span>얼음·냉·온·정수</span><span>미니 사이즈</span><span>제로100</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">19,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="쿠쿠 CP-AQS100E">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LG전자 WD722R">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-wd722r.jpg" alt="LG전자 WD722R 퓨리케어 오브제컬렉션 얼음정수기" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>퓨리케어 오브제컬렉션 얼음정수기</h3>
+            <div class="model">WD722R</div>
+            <div class="chips"><span>오브제컬렉션 디자인</span><span>얼음·냉·온·정수</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">25,950<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">10,950<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 WD722R">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="bidet" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>비데 인기 상품</h3>
+              <p>월 렌탈료 부담을 낮춘 인기 비데입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="코웨이 BAS40-B">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-bas40-b.jpg" alt="코웨이 BAS40-B 스타일 비데" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>스타일 비데</h3>
+            <div class="model">BAS40-B</div>
+            <div class="chips"><span>가정용 비데</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 BAS40-B">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 BAS41-B">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-bas41-b.jpg" alt="코웨이 BAS41-B 스타일 비데 플러스" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>스타일 비데 플러스</h3>
+            <div class="model">BAS41-B</div>
+            <div class="chips"><span>가정용 비데</span><span>플러스</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 BAS41-B">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="교원웰스 BT150">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">5년 약정</span>
+            <img src="images/kyowon-bt150.jpg" alt="교원웰스 BT150 웰스 비데 트윈 라이트" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">교원웰스</span></div>
+            <h3>웰스 비데 트윈 라이트</h3>
+            <div class="model">BT150</div>
+            <div class="chips"><span>트윈 라이트</span><span>5년 약정</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">4,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="교원웰스 BT150">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="SK매직 BID-F17D">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/sk-bid-f17d.jpg" alt="SK매직 BID-F17D 풀스텐 스파 방수 비데" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SK매직</span></div>
+            <h3>풀스텐 스파 방수 비데</h3>
+            <div class="model">BID-F17D</div>
+            <div class="chips"><span>풀스텐</span><span>방수형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">14,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SK매직 BID-F17D">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="air" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>공기청정기 인기 상품</h3>
+              <p>집 평수에 맞춘 공기청정기와 가습공기청정기입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="코웨이 AP-1623M">
+          <div class="thumb">
+            
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-ap-1623m.jpg" alt="코웨이 AP-1623M 노블 공기청정기2 52㎡(16평)형" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>노블 공기청정기2 52㎡(16평)형</h3>
+            <div class="model">AP-1623M</div>
+            <div class="chips"><span>52㎡(16평)형</span><span>노블2 디자인</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 AP-1623M">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LG전자 AS322DSFAM">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-as322dsfam.jpg" alt="LG전자 AS322DSFAM 퓨리케어 오브제컬렉션 360° 공기청정기 105㎡(32평)" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>퓨리케어 오브제컬렉션 360° 공기청정기 105㎡(32평)</h3>
+            <div class="model">AS322DSFAM</div>
+            <div class="chips"><span>105㎡(32평)형</span><span>360° 공기청정</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">38,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">23,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 AS322DSFAM">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LG전자 AS195DWWAM">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-as195dwwam.jpg" alt="LG전자 AS195DWWAM 퓨리케어 360° 공기청정기 플러스 62㎡(19평)" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>퓨리케어 360° 공기청정기 플러스 62㎡(19평)</h3>
+            <div class="model">AS195DWWAM</div>
+            <div class="chips"><span>62㎡(19평)형</span><span>360° 공기청정</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">25,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">10,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 AS195DWWAM">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 APM-1226H">
+          <div class="thumb">
+            
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-apm-1226h.jpg" alt="코웨이 APM-1226H 듀얼클린 가습공기청정기2" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>듀얼클린 가습공기청정기2</h3>
+            <div class="model">APM-1226H</div>
+            <div class="chips"><span>가습+공기청정</span><span>듀얼클린</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">10,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 APM-1226H">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="kitchen" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>주방·생활가전 인기 상품</h3>
+              <p>인덕션·음식물처리기·세탁기·건조기 등 생활가전입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="LG전자 BEI3ASS4">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-bei3ass4.jpg" alt="LG전자 BEI3ASS4 디오스 오브제컬렉션 인덕션 빌트인" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>디오스 오브제컬렉션 인덕션 빌트인</h3>
+            <div class="model">BEI3ASS4</div>
+            <div class="chips"><span>빌트인 인덕션</span><span>오브제컬렉션</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">31,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">16,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 BEI3ASS4">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LG전자 BEI3ASB4E">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/lg-bei3asb4e.jpg" alt="LG전자 BEI3ASB4E 디오스 인덕션 빌트인" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LG전자</span></div>
+            <h3>디오스 인덕션 빌트인</h3>
+            <div class="model">BEI3ASB4E</div>
+            <div class="chips"><span>빌트인 인덕션</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">30,400<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">15,400<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LG전자 BEI3ASB4E">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 WMB-1502">
+          <div class="thumb">
+            
+            <span class="tag-term">6년 약정</span>
+            <img src="images/coway-wmb-1502.jpg" alt="코웨이 WMB-1502 제로 음식물처리기 미생물형 맥스" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>제로 음식물처리기 미생물형 맥스</h3>
+            <div class="model">WMB-1502</div>
+            <div class="chips"><span>음식물처리기</span><span>미생물형</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">34,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">8,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 WMB-1502">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="현대렌탈서비스 WF21DG6650BW">
+          <div class="thumb">
+            
+            <span class="tag-term">5년 약정</span>
+            <img src="images/samsung-wf21dg6650bw.jpg" alt="현대렌탈서비스 WF21DG6650BW 삼성 AI 세탁기 21kg" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">현대렌탈서비스</span></div>
+            <h3>삼성 AI 세탁기 21kg</h3>
+            <div class="model">WF21DG6650BW</div>
+            <div class="chips"><span>세탁기 21kg</span><span>AI</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">27,500<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">10,500<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="현대렌탈서비스 WF21DG6650BW">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="KT렌탈 DV21DG8600BV(P)">
+          <div class="thumb">
+            
+            <span class="tag-term">5년 약정</span>
+            <img src="images/samsung-dv21dg8600bv.jpg" alt="KT렌탈 DV21DG8600BV(P) 삼성 AI 세탁기 21kg + 건조기 21kg" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">KT렌탈</span></div>
+            <h3>삼성 AI 세탁기 21kg + 건조기 21kg</h3>
+            <div class="model">DV21DG8600BV(P)</div>
+            <div class="chips"><span>세탁기 21kg + 건조기 21kg</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">59,600<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">59,600<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="KT렌탈 DV21DG8600BV(P)">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="massage" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>안마의자·가구 인기 상품</h3>
+              <p>안마의자와 스마트 매트리스 등 가구 렌탈입니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="쿠쿠 CMS-K310WB">
+          <div class="thumb">
+            <span class="tag-promo">12월 프로모션</span>
+            <span class="tag-term">6년 약정</span>
+            <img src="images/cuckoo-cms-k310wb.jpg" alt="쿠쿠 CMS-K310WB 레스티노 3D 리클라이너 안마의자" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">쿠쿠</span></div>
+            <h3>레스티노 3D 리클라이너 안마의자</h3>
+            <div class="model">CMS-K310WB</div>
+            <div class="chips"><span>3D 리클라이너</span><span>안마의자</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">15,450<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="쿠쿠 CMS-K310WB">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 MC-B03">
+          <div class="thumb">
+            
+            <span class="tag-term">5년 약정</span>
+            <img src="images/coway-mc-b03.jpg" alt="코웨이 MC-B03 BEREX 안마의자 마인" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>BEREX 안마의자 마인</h3>
+            <div class="model">MC-B03</div>
+            <div class="chips"><span>BEREX</span><span>안마의자</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">42,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">16,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 MC-B03">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 MC-C01">
+          <div class="thumb">
+            
+            <span class="tag-term">5년 약정</span>
+            <img src="images/coway-mc-c01.jpg" alt="코웨이 MC-C01 페블체어 안마의자" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>페블체어 안마의자</h3>
+            <div class="model">MC-C01</div>
+            <div class="chips"><span>페블체어</span><span>안마의자</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">53,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">27,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 MC-C01">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="세라젬 CGM EMCG-2404">
+          <div class="thumb">
+            
+            <span class="tag-term">5년 약정</span>
+            <img src="images/seragem-emcg-2404.jpg" alt="세라젬 CGM EMCG-2404 파우제 M8 Fit 안마의자" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">세라젬</span></div>
+            <h3>파우제 M8 Fit 안마의자</h3>
+            <div class="model">CGM EMCG-2404</div>
+            <div class="chips"><span>파우제 M8 Fit</span><span>안마의자</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">84,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">64,000<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="세라젬 CGM EMCG-2404">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="코웨이 CMK-AS04">
+          <div class="thumb">
+            
+            <span class="tag-term">7년 약정</span>
+            <img src="images/coway-cmk-as04.jpg" alt="코웨이 CMK-AS04 BEREX 스마트 매트리스 S6+(킹)" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">코웨이</span></div>
+            <h3>BEREX 스마트 매트리스 S6+(킹)</h3>
+            <div class="model">CMK-AS04</div>
+            <div class="chips"><span>스마트 매트리스</span><span>킹(K)</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">89,900<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">63,900<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="코웨이 CMK-AS04">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 인기 상품 기준 금액이며, 약정 기간·관리 방식(방문/셀프)·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="internet" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>인터넷 결합 상품</h3>
+              <p>SKB·LGU+ 인터넷과 공유기·TV를 함께 상담해 드립니다.</p>
+            </div>
+          </div>
+          <div class="grid-prod">
+        <article class="card" data-product="SKB SKB_100Mbps(WIFI)">
+          <div class="thumb">
+            
+            <span class="tag-term">인터넷+TV</span>
+            <img src="images/skb-100m.jpg" alt="SKB SKB_100Mbps(WIFI) SKB 인터넷 100Mbps(WIFI) + 공유기 + TV" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SKB</span></div>
+            <h3>SKB 인터넷 100Mbps(WIFI) + 공유기 + TV</h3>
+            <div class="model">SKB_100Mbps(WIFI)</div>
+            <div class="chips"><span>100Mbps</span><span>공유기 포함</span><span>TV 결합</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">23,100<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">3,100<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SKB SKB_100Mbps(WIFI)">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="SKB SKB_500Mbps(WIFI)">
+          <div class="thumb">
+            
+            <span class="tag-term">인터넷+TV</span>
+            <img src="images/skb-500m.jpg" alt="SKB SKB_500Mbps(WIFI) SKB 인터넷 500Mbps(WIFI) + 공유기 + TV" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SKB</span></div>
+            <h3>SKB 인터넷 500Mbps(WIFI) + 공유기 + TV</h3>
+            <div class="model">SKB_500Mbps(WIFI)</div>
+            <div class="chips"><span>500Mbps</span><span>공유기 포함</span><span>TV 결합</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">34,100<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">14,100<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SKB SKB_500Mbps(WIFI)">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="SKB SKB_1Gbps(WIFI)">
+          <div class="thumb">
+            
+            <span class="tag-term">인터넷+TV</span>
+            <img src="images/skb-1g.jpg" alt="SKB SKB_1Gbps(WIFI) SKB 인터넷 1Gbps(WIFI) + 공유기 + TV" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">SKB</span></div>
+            <h3>SKB 인터넷 1Gbps(WIFI) + 공유기 + TV</h3>
+            <div class="model">SKB_1Gbps(WIFI)</div>
+            <div class="chips"><span>1Gbps</span><span>공유기 포함</span><span>TV 결합</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">39,600<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">19,600<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="SKB SKB_1Gbps(WIFI)">이 상품 상담하기</button>
+          </div>
+        </article>
+        <article class="card" data-product="LGU+ LGU+_100Mbps(WIFI)">
+          <div class="thumb">
+            
+            <span class="tag-term">인터넷+TV</span>
+            <img src="images/lgu-100m.jpg" alt="LGU+ LGU+_100Mbps(WIFI) LGU+ 인터넷 100Mbps(WIFI) + 공유기 + TV(선택옵션)" loading="lazy" width="450" height="450">
+          </div>
+          <div class="card-body">
+            <div class="brand-line"><span class="brand">LGU+</span></div>
+            <h3>LGU+ 인터넷 100Mbps(WIFI) + 공유기 + TV(선택옵션)</h3>
+            <div class="model">LGU+_100Mbps(WIFI)</div>
+            <div class="chips"><span>100Mbps</span><span>공유기 포함</span><span>TV 선택옵션</span></div>
+            <div class="price-box">
+              <div class="price-row"><span>월 렌탈료</span><span class="v">22,000<small>원</small></span></div>
+              <div class="price-row cardpr"><span>제휴카드 이용 시</span><span class="v">0<small>원</small></span></div>
+            </div>
+            <button class="pick" type="button" data-pick="LGU+ LGU+_100Mbps(WIFI)">이 상품 상담하기</button>
+          </div>
+        </article>
+          </div>
+          <p class="note-inline"><span class="note-badge">안내</span><span>표시된 월 렌탈료는 2026년 12월 R플랫폼 기준 금액이며, 통신사·속도·TV 결합 여부·설치 조건에 따라 달라질 수 있습니다. <b>제휴카드가는 제휴카드 이용 시(카드사·전월 실적 조건 충족 시) 적용되는 금액</b>입니다. 정확한 금액은 상담으로 확인해 주세요.</span></p>
+        </div>
+        <div class="cat-pane" data-pane="other" hidden>
+          <div class="cat-pane-head">
+            <div>
+              <h3>그 외 품목 맞춤 상담</h3>
+              <p>아래 품목도 렌탈 상담이 가능합니다. 원하시는 품목을 말씀해 주시면 조건을 확인해 드립니다.</p>
+            </div>
+          </div>
+          <div class="other-cats"><span>커피정수기</span><span>연수기</span><span>레저/자동차</span><span>바이러스케어</span><span>홈케어&amp;방역</span><span>펫용품</span><span>단말기&amp;서빙봇</span><span>보험</span><span>패키지</span></div>
+          <div style="text-align:center;margin-top:22px">
+            <button class="pick" type="button" data-pick="기타 문의" style="max-width:300px;margin:0 auto">맞춤 견적 상담하기</button>
+          </div>
+        </div>
       </div>
 
       <div class="brands">
@@ -695,10 +1380,37 @@
     msg.style.color = ok ? "#0b7d5e" : "#c2410c";
   }
 
+  // 품목 아이콘 -> 해당 품목 상품 목록 펼치기
+  var catButtons = document.querySelectorAll("[data-cat]");
+  var catPanes = document.querySelectorAll("[data-pane]");
+  function showCat(key){
+    catButtons.forEach(function(b){
+      var on = b.getAttribute("data-cat") === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    catPanes.forEach(function(p){ p.hidden = p.getAttribute("data-pane") !== key; });
+    var panel = document.getElementById("catPanel");
+    if (panel){
+      var r = panel.getBoundingClientRect();
+      if (r.top > window.innerHeight - 200) panel.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+  catButtons.forEach(function(b){
+    b.addEventListener("click", function(){ showCat(b.getAttribute("data-cat")); });
+  });
+
   // 제품 카드 -> 상담 폼 자동 선택
   document.querySelectorAll("[data-pick]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var v = btn.getAttribute("data-pick");
+      var exists = Array.prototype.some.call(prodEl.options, function(o){ return o.value === v; });
+      if (!exists){
+        var opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        prodEl.appendChild(opt);
+      }
       prodEl.value = v;
       document.getElementById("consult").scrollIntoView({behavior:"smooth", block:"start"});
       setTimeout(function(){ nameEl.focus({preventScroll:true}); }, 500);
